@@ -1,11 +1,13 @@
 {
   "domain": "smart_pdu",
   "name": "Smart PDU",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "documentation": "https://github.com/chaosl1996/smart_pdu",
   "requirements": [],
   "dependencies": [],
-  "codeowners": ["@chaosl1996"],
+  "codeowners": [
+    "@chaosl1996"
+  ],
   "config_flow": true,
   "iot_class": "local_polling"
 }
