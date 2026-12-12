@@ -319,7 +319,10 @@ class PduCoordinator(DataUpdateCoordinator[dict]):
         # 防止单次卡死把整个轮询协程拖住
         async with self._poll_lock:
             if not self.hub.has_clients:
-                raise UpdateFailed("PDU 未连接（等待设备接入）")
+                # 设备是 TCP 客户端，HA 启动时通常尚未接入。这里不视为
+                # 轮询失败，避免启动/离线期间每个轮询周期都记录 ERROR；
+                # 实体可用性已由 hub.has_clients 控制。
+                return self.hub.snapshot()
             self.hub.pvc_event.clear()
             try:
                 await asyncio.wait_for(self.hub.send_command(CMD_PVC_GET), 5)
